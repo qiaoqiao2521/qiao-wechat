@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>木乔公众号精排编辑室 · Qiao WeChat Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23A94432'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FDFBF7' font-family='serif' font-size='36' font-weight='700'%3E%E4%B9%94%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./studio.css" />
+</head>
+<body>
+  <div id="studio-shell" class="studio-shell" data-view="split" data-shell-theme="light" data-focus="false" data-phone="false">
+    <!-- Top Chrome -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-main">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn" id="btn-toggle-drawer" title="收起/展开侧栏 (Ctrl+\)" aria-label="收起或展开侧栏" aria-pressed="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="3.5" width="15" height="13" rx="2" />
+              <line x1="7.5" y1="3.5" x2="7.5" y2="16.5" />
+            </svg>
+          </button>
+          <div class="brand-lockup">
+            <span class="brand-seal" aria-hidden="true">乔</span>
+            <div class="brand-text">
+              <span class="brand-name">木乔精排编辑室</span>
+              <span class="brand-sub">QIAO STUDIO</span>
+            </div>
+          </div>
+          <a class="tm-back-link" href="http://127.0.0.1:8787/studio#writing" target="_blank" rel="noopener" title="返回 TraceMesh 历史事实库与素材库">
+            <span>TraceMesh</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 4h6v6" />
+              <path d="M12 4L4.5 11.5" />
+            </svg>
+          </a>
+        </div>
+
+        <nav class="view-segmented" role="tablist" aria-label="编辑视图切换">
+          <button type="button" role="tab" class="seg-btn active" data-view="split" aria-selected="true">分屏对照</button>
+          <button type="button" role="tab" class="seg-btn" data-view="read" aria-selected="false">精排阅稿</button>
+          <button type="button" role="tab" class="seg-btn" data-view="edit" aria-selected="false">纯编辑</button>
+        </nav>
+
+        <div class="topbar-right">
+          <button type="button" class="toggle-chip" id="btn-phone-mode" aria-pressed="false" title="切换微信手机 375px 仿真机壳">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5.5" y="2.2" width="9" height="15.6" rx="2" />
+              <line x1="9" y1="15" x2="11" y2="15" />
+            </svg>
+            <span>手机框 375px</span>
+          </button>
+          <button type="button" class="toggle-chip" id="btn-focus-mode" aria-pressed="false" title="专注模式：折叠左侧抽屉 (Ctrl+\)">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 7V4.5A1 1 0 0 1 4.5 3.5H7" />
+              <path d="M13 3.5h2.5a1 1 0 0 1 1 1V7" />
+              <path d="M16.5 13v2.5a1 1 0 0 1-1 1H13" />
+              <path d="M7 16.5H4.5a1 1 0 0 1-1-1V13" />
+            </svg>
+            <span>专注</span>
+          </button>
+          <button type="button" class="toggle-chip" id="btn-shell-theme" aria-pressed="false" title="切换工作台外壳深夜护眼配色（不影响公众号模板本身）">
+            <svg class="icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15.8 11.8A6.5 6.5 0 0 1 8.2 4.2a6.5 6.5 0 1 0 7.6 7.6Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="10" cy="10" r="3.4" />
+              <path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M15.3 4.7L14 6M6 14l-1.3 1.3" />
+            </svg>
+            <span id="shell-theme-label">深夜护眼</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Featured Template Ribbon -->
+      <div class="theme-ribbon" id="theme-ribbon">
+        <div class="theme-ribbon-left">
+          <span class="ribbon-label">精选版式</span>
+          <div class="featured-themes" id="featured-themes" role="group" aria-label="精选公众号模板快切">
+            <!-- Populated by studio.js -->
+          </div>
+          <button type="button" class="gallery-trigger-btn" id="btn-open-gallery" title="浏览全部公众号模板画廊 (Ctrl+K)">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="5.5" height="5.5" rx="1.2" />
+              <rect x="11.5" y="3" width="5.5" height="5.5" rx="1.2" />
+              <rect x="3" y="11.5" width="5.5" height="5.5" rx="1.2" />
+              <rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.2" />
+            </svg>
+            <span>全部模板 (<span id="theme-count-badge">99</span>)</span>
+          </button>
+        </div>
+        <div class="theme-ribbon-right">
+          <span class="stat-pill" id="word-stats">0 字 · 约 1 分钟</span>
+          <span class="sync-pill" id="sync-badge" data-state="clean">就绪</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace" id="workspace">
+      <!-- Left Collapsible Drawer -->
+      <aside class="drawer" id="studio-drawer" aria-label="草稿、素材夹与审美账本">
+        <div class="drawer-tabs" role="tablist">
+          <button type="button" role="tab" class="drawer-tab active" data-tab="drafts" aria-selected="true">
+            <span>草稿</span>
+            <span class="tab-count" id="drafts-count">0</span>
+          </button>
+          <button type="button" role="tab" class="drawer-tab" data-tab="clips" aria-selected="false">
+            <span>素材夹</span>
+            <span class="tab-count" id="clips-count">0</span>
+          </button>
+          <button type="button" role="tab" class="drawer-tab" data-tab="ledger" aria-selected="false">
+            <span>审美账本</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Drafts -->
+        <div class="drawer-panel active" id="panel-drafts" data-panel="drafts">
+          <div class="panel-toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="8" cy="8" r="5" />
+                <path d="M12 12l3.5 3.5" />
+              </svg>
+              <input type="search" id="draft-search" placeholder="筛选活稿标题…" autocomplete="off" />
+            </div>
+            <button type="button" class="mini-primary-btn" id="btn-new-draft" title="新建空白活稿">+ 新建</button>
+            <button type="button" class="mini-icon-btn" id="btn-refresh-drafts" title="刷新草稿列表" aria-label="刷新草稿列表">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.5 9a5.5 5.5 0 1 1-1.4-3.7" />
+                <path d="M14.5 3.5v2.8h-2.8" />
+              </svg>
+            </button>
+          </div>
+          <div class="panel-scroll" id="drafts-list">
+            <div class="empty-state">正在读取 TraceMesh 活稿…</div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Clips -->
+        <div class="drawer-panel" id="panel-clips" data-panel="clips">
+          <div class="panel-toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="8" cy="8" r="5" />
+                <path d="M12 12l3.5 3.5" />
+              </svg>
+              <input type="search" id="clip-search" placeholder="搜索素材原文或来源…" autocomplete="off" />
+            </div>
+            <button type="button" class="mini-chip-btn" id="btn-filter-linked-clips" aria-pressed="false" title="只看当前活稿已关联的素材">已关联</button>
+            <button type="button" class="mini-icon-btn" id="btn-refresh-clips" title="刷新素材夹" aria-label="刷新素材夹">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.5 9a5.5 5.5 0 1 1-1.4-3.7" />
+                <path d="M14.5 3.5v2.8h-2.8" />
+              </svg>
+            </button>
+          </div>
+          <div class="panel-scroll" id="clips-list">
+            <div class="empty-state">正在读取 TraceMesh 素材夹…</div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Taste Ledger -->
+        <div class="drawer-panel" id="panel-ledger" data-panel="ledger">
+          <div class="ledger-header">
+            <div class="ledger-header-text">
+              <span class="ledger-tag">只读对照</span>
+              <span class="ledger-file">写作取舍与审美账本.md</span>
+            </div>
+            <button type="button" class="mini-icon-btn" id="btn-refresh-ledger" title="重新加载审美账本" aria-label="重新加载审美账本">
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.5 9a5.5 5.5 0 1 1-1.4-3.7" />
+                <path d="M14.5 3.5v2.8h-2.8" />
+              </svg>
+            </button>
+          </div>
+          <div class="panel-scroll ledger-scroll" id="ledger-content">
+            <div class="empty-state">正在加载审美账本…</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Editor & Preview Split Stage -->
+      <main class="stage" id="studio-stage">
+        <!-- Markdown Editor Pane -->
+        <section class="editor-pane" id="editor-pane" aria-label="正文编辑区">
+          <div class="editor-sheet">
+            <div class="editor-title-wrap">
+              <input
+                type="text"
+                id="draft-title"
+                class="draft-title-input"
+                placeholder="输入文章标题（克制、有张力，正文不造假）…"
+                autocomplete="off"
+              />
+            </div>
+            <div class="editor-toolbar">
+              <div class="md-helpers">
+                <button type="button" class="md-btn" data-md="h2" title="插入二级标题">H2</button>
+                <button type="button" class="md-btn" data-md="h3" title="插入三级标题">H3</button>
+                <button type="button" class="md-btn" data-md="quote" title="插入引用块">引用</button>
+                <button type="button" class="md-btn" data-md="bold" title="加粗选中文本">加粗</button>
+                <button type="button" class="md-btn" data-md="hr" title="插入轻分隔线">分隔线</button>
+                <button type="button" class="md-btn" data-md="callout" title="插入提示块">提示块</button>
+                <button type="button" class="md-btn md-btn-clip" id="btn-quick-clips" title="打开左侧素材夹插入素材">插素材</button>
+              </div>
+              <span class="cursor-info" id="editor-cursor-info">行 1 · 列 1</span>
+            </div>
+            <textarea
+              id="draft-body"
+              class="draft-body-textarea"
+              spellcheck="false"
+              placeholder="在这里静静写字……&#10;&#10;· 写完右侧即刻按所选真实微信模板实时排版&#10;· 按 Ctrl+S 保存为 TraceMesh 单活稿新版本&#10;· 悬停右侧任意段落即可一键「复制给 AI 改」"
+            ></textarea>
+          </div>
+        </section>
+
+        <!-- Resizer -->
+        <div class="split-handle" id="split-handle" role="separator" aria-orientation="vertical" title="拖动调整左右比例，双击恢复对半"></div>
+
+        <!-- Real WeChat Preview Pane -->
+        <section class="preview-pane" id="preview-pane" aria-label="公众号真实排版预览">
+          <div class="preview-bar">
+            <div class="preview-bar-left">
+              <div class="active-theme-indicator" id="preview-theme-pill">
+                <span class="theme-dot" id="preview-theme-dot"></span>
+                <span class="active-theme-name" id="preview-theme-name">松绿纸感</span>
+                <code class="active-theme-id" id="preview-theme-id">xh_kami_pine</code>
+                <span class="theme-tone-badge" id="preview-theme-tone">浅底</span>
+              </div>
+              <span class="preview-hint">悬停段落可「复制给 AI 改」</span>
+            </div>
+            <div class="preview-bar-right">
+              <span class="render-pulse" id="render-pulse" aria-live="polite"></span>
+              <button type="button" class="btn-rich-copy" id="btn-copy-rich" title="复制带内联样式的微信富文本，可直接 Ctrl+V 到公众号后台">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="6" y="6" width="9" height="9" rx="1.6" />
+                  <path d="M12 6V4.6A1.6 1.6 0 0 0 10.4 3H4.6A1.6 1.6 0 0 0 3 4.6v5.8A1.6 1.6 0 0 0 4.6 12H6" />
+                </svg>
+                <span>复制微信富文本</span>
+              </button>
+              <button type="button" class="mini-icon-btn" id="btn-rerender" title="立即重新渲染预览" aria-label="立即重新渲染预览">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.5 9a5.5 5.5 0 1 1-1.4-3.7" />
+                  <path d="M14.5 3.5v2.8h-2.8" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="preview-scroll" id="preview-scroll">
+            <div class="preview-stage-wrap" id="preview-stage-wrap">
+              <!-- Phone Chrome (shown only in 375px phone mode) -->
+              <div class="phone-chrome" aria-hidden="true">
+                <div class="phone-status">
+                  <span class="phone-time">9:41</span>
+                  <span class="phone-island"></span>
+                  <span class="phone-icons">
+                    <svg viewBox="0 0 16 12" fill="currentColor" width="14" height="10"><rect x="1" y="7" width="2.2" height="4" rx="0.6"/><rect x="4.8" y="5" width="2.2" height="6" rx="0.6"/><rect x="8.6" y="3" width="2.2" height="8" rx="0.6"/><rect x="12.4" y="1" width="2.2" height="10" rx="0.6"/></svg>
+                    <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4" width="20" height="11"><rect x="1" y="1.5" width="17" height="9" rx="2.2"/><rect x="3" y="3.5" width="12.5" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M20 4.2v3.6" stroke-linecap="round"/></svg>
+                  </span>
+                </div>
+                <div class="phone-wx-nav">
+                  <span class="phone-wx-back">‹</span>
+                  <span class="phone-wx-title">木乔工作室</span>
+                  <span class="phone-wx-more">···</span>
+                </div>
+              </div>
+
+              <!-- Isolated Article Paper Frame -->
+              <div class="paper-frame" id="paper-frame" data-dark-paper="false">
+                <iframe
+                  id="preview-iframe"
+                  class="preview-iframe"
+                  title="微信公众号真实排版预览"
+                  sandbox="allow-same-origin allow-scripts"
+                  allow="clipboard-write"
+                ></iframe>
+              </div>
+
+              <!-- Phone Bottom Bar -->
+              <div class="phone-home-bar" aria-hidden="true">
+                <span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Action Bar -->
+    <footer class="actionbar" id="actionbar">
+      <div class="actionbar-meta">
+        <button type="button" class="meta-id-btn" id="meta-draft-id" title="点击复制活稿 ID">未选草稿</button>
+        <span class="meta-sep">·</span>
+        <span class="meta-rev" id="meta-revision">新活稿</span>
+        <span class="meta-sep">·</span>
+        <span class="meta-clips" id="meta-clips">关联 0 条素材</span>
+        <span class="meta-sep">·</span>
+        <span class="meta-status" id="meta-status">准备就绪</span>
+      </div>
+      <div class="actionbar-actions">
+        <button type="button" class="action-btn action-save" id="btn-save" title="保存到 TraceMesh 活稿库 (Ctrl+S)">
+          <span>保存草稿</span>
+          <kbd>Ctrl+S</kbd>
+        </button>
+        <button type="button" class="action-btn action-secondary" id="btn-dry-run" title="本地试排检查，不会推送到微信草稿箱">
+          <span>试排检查</span>
+          <span class="btn-sub">--dry-run</span>
+        </button>
+        <button type="button" class="action-btn action-secondary" id="btn-pull-backup" title="发前从微信草稿箱拉回线上备份">
+          <span>发前拉回备份</span>
+        </button>
+        <button type="button" class="action-btn action-push" id="btn-push-wechat" title="将当前精排稿推入微信草稿箱（需二次确认，绝不自动发布）">
+          <span>推入微信草稿箱</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal 1: All 99 Themes Visual Gallery -->
+  <div class="modal-backdrop" id="gallery-modal" hidden role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title">
+    <div class="modal-surface gallery-surface">
+      <div class="modal-header">
+        <div class="gallery-title-group">
+          <h2 id="gallery-modal-title">全部微信公众号排版模板</h2>
+          <span class="gallery-subtitle" id="gallery-subtitle">共 99 套真实 CSS 模板 · 点击即刻实时重渲右侧正文</span>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal="gallery-modal" aria-label="关闭模板画廊">✕</button>
+      </div>
+      <div class="gallery-controls">
+        <div class="gallery-search-wrap">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="8" r="5" />
+            <path d="M12 12l3.5 3.5" />
+          </svg>
+          <input type="search" id="gallery-search" placeholder="搜索模板名称、ID、风格关键词（如：纸感、杂志、学术、深色、极简）…" autocomplete="off" />
+        </div>
+        <div class="gallery-tone-filter" role="group" aria-label="按明暗底色筛选">
+          <button type="button" class="tone-pill active" data-tone="all">全部底色</button>
+          <button type="button" class="tone-pill" data-tone="light">浅底</button>
+          <button type="button" class="tone-pill" data-tone="dark">暗底</button>
+        </div>
+      </div>
+      <div class="gallery-categories" id="gallery-categories" role="tablist" aria-label="模板分类">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="gallery-grid-wrap">
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: WeChat Push Two-Step Confirmation -->
+  <div class="modal-backdrop" id="push-confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="push-confirm-title">
+    <div class="modal-surface confirm-surface">
+      <div class="modal-header">
+        <div class="confirm-header-title">
+          <span class="seal-warn" aria-hidden="true">审</span>
+          <h2 id="push-confirm-title">确认推入微信公众号草稿箱？</h2>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal="push-confirm-modal" aria-label="取消">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="confirm-summary" id="push-confirm-summary">
+          <!-- Populated dynamically -->
+        </div>
+        <div class="confirm-notice">
+          <strong>安全边界说明：</strong>
+          此操作仅通过本机 <code>wechat-push-draft</code> 经远端白名单网关推入微信公众平台<strong>草稿箱</strong>（<code>--account-id 1</code>），<strong>绝不会自动群发</strong>。正式发布始终由你在微信后台人工验收后手动点击。
+        </div>
+        <div class="confirm-checklist">
+          <div class="checklist-title">审美账本 · 发前轻量核查</div>
+          <ul>
+            <li>正文原话、数字与工具回执均可回溯到 TraceMesh 原始记录</li>
+            <li>戏剧化转折未越过真实事实边界</li>
+            <li>引用的论文结论与本文观点确实一致</li>
+          </ul>
+        </div>
+        <div class="confirm-dirty-warn" id="push-dirty-warn" hidden>
+          当前编辑器有未保存修改：确认推送前将自动先保存为 TraceMesh 新版本，再按最新版本推送。
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="action-btn action-secondary" data-close-modal="push-confirm-modal">取消</button>
+        <button type="button" class="action-btn action-push-solid" id="btn-confirm-push">确认推入微信草稿箱</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Pull Backup -->
+  <div class="modal-backdrop" id="backup-modal" hidden role="dialog" aria-modal="true" aria-labelledby="backup-modal-title">
+    <div class="modal-surface confirm-surface">
+      <div class="modal-header">
+        <h2 id="backup-modal-title">发前拉回微信草稿备份</h2>
+        <button type="button" class="modal-close-btn" data-close-modal="backup-modal" aria-label="取消">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          调用本机 <code>wechat-pull-backup</code> 将微信草稿箱中人工微调后的终稿拉回本机留档，防止改动丢失。
+        </p>
+        <label class="field-label" for="backup-media-id">指定 media_id（可选，留空默认拉取最新 <code>--latest</code>）</label>
+        <input type="text" id="backup-media-id" class="field-input" placeholder="留空即执行 --latest" autocomplete="off" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="action-btn action-secondary" data-close-modal="backup-modal">取消</button>
+        <button type="button" class="action-btn action-save" id="btn-confirm-backup">开始拉回备份</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Command / Execution Result -->
+  <div class="modal-backdrop" id="result-modal" hidden role="dialog" aria-modal="true" aria-labelledby="result-modal-title">
+    <div class="modal-surface result-surface">
+      <div class="modal-header">
+        <div class="result-header-group">
+          <span class="result-badge" id="result-badge">完成</span>
+          <h2 id="result-modal-title">执行回执</h2>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal="result-modal" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="result-summary" id="result-summary"></div>
+        <pre class="result-log" id="result-log"></pre>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="action-btn action-secondary" id="btn-copy-result-log">复制完整回执</button>
+        <button type="button" class="action-btn action-save" data-close-modal="result-modal">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Revision Conflict -->
+  <div class="modal-backdrop" id="conflict-modal" hidden role="dialog" aria-modal="true" aria-labelledby="conflict-modal-title">
+    <div class="modal-surface confirm-surface">
+      <div class="modal-header">
+        <div class="confirm-header-title">
+          <span class="seal-warn" aria-hidden="true">冲</span>
+          <h2 id="conflict-modal-title">检测到活稿版本冲突 (409)</h2>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-modal="conflict-modal" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc" id="conflict-modal-desc">
+          在你编辑期间，另一处会话或工具已经更新了这篇 TraceMesh 活稿。为避免覆盖他人/AI 刚刚写入的修订，保存已被安全拦截。
+        </p>
+        <p class="modal-desc">
+          建议先点击「复制我当前的稿件内容」做临时备份，再「重新加载最新活稿」合并修改。
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="action-btn action-secondary" id="btn-conflict-copy">复制我当前稿件</button>
+        <button type="button" class="action-btn action-save" id="btn-conflict-reload">重新加载最新活稿</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./studio.js"></script>
+</body>
+</html>

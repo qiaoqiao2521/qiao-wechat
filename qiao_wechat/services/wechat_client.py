@@ -132,6 +132,18 @@ class WeChatApiClient:
         )
         return self._checked_json(resp)
 
+    def update_draft(self, media_id: str, article: dict[str, Any], *, index: int = 0) -> dict[str, Any]:
+        token = self.get_access_token()
+        url = f"{self.base_url}/cgi-bin/draft/update"
+        resp = requests.post(
+            url,
+            params={"access_token": token},
+            data=json.dumps({"media_id": media_id, "index": index, "articles": article}, ensure_ascii=False).encode("utf-8"),
+            headers={"Content-Type": "application/json; charset=utf-8"},
+            timeout=self.settings.request_timeout,
+        )
+        return self._checked_json(resp)
+
     def get_draft(self, media_id: str) -> dict[str, Any]:
         token = self.get_access_token()
         url = f"{self.base_url}/cgi-bin/draft/get"

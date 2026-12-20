@@ -446,3 +446,5 @@
     padding-top: 0px;
     color: #888;
 }
+
+#wemd pre, #wemd pre code { white-space: pre-wrap; word-break: break-all; }

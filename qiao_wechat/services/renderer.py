@@ -9,7 +9,7 @@ from typing import Callable
 
 import markdown as md
 import tinycss2
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup, NavigableString, Tag
 from cssselect2 import ElementWrapper, Matcher, compile_selector_list
 from lxml import html as lxml_html
 
@@ -18,6 +18,26 @@ from .visual_renderer import WeChatVisualRenderer
 
 _THEME_DIR = Path(__file__).resolve().parent.parent / "themes"
 _DEFAULT_THEME = "wechat_baseline"
+_EDITORIAL_THEMES = frozenset({
+    "xh_daimo",
+    "xh_bytedance",
+    "xh_kami_pine",
+    "xh_claude_scroll",
+    "xh_sspai",
+    "xh_kami_ink",
+    "xh_notion_doc",
+    "xh_github",
+    "blue_gold_editorial",
+    "wemd_card",
+    "xh_swiss_grid",
+    "wechat_standard_v2",
+})
+_REF_LABEL_RE = re.compile(
+    r"^\s*\[?(?:原始技术来源|原始来源|参考资料|参考来源|参考链接|原文链接|参考文献|来源与参考|来源|参考)\s*[：:]"
+)
+_POINT_TITLE_RE = re.compile(
+    r"^\s*(?:第[一二三四五六七八九十]+[，、：:.\s]|(?:0?[1-9])[.、：:\s])"
+)
 _EXTERNAL_LINK_RE = re.compile(r"^https?://", re.I)
 _CALLOUT_RE = re.compile(r"^>\s*\[!([A-Z][A-Z0-9_-]*)\]\s*(.*)$", re.I)
 _FRONTMATTER_RE = re.compile(r"(?s)\A---\s*\n.*?\n(?:---|\.\.\.)\s*(?:\n|$)")
@@ -170,6 +190,7 @@ class WeChatMarkdownRenderer:
         )
         soup = BeautifulSoup(body, "html.parser")
         self._ensure_title(soup, title)
+        self._structure_editorial_document(soup)
         headings = self._normalize_headings(soup)
         if self.include_toc and headings:
             self._insert_toc(soup, headings)
@@ -295,12 +316,166 @@ body {{ margin:0; background:#f3f4f6; }}
     def _ensure_title(self, soup: BeautifulSoup, title: str | None) -> None:
         if not title:
             return
+        if soup.find("h1") is not None:
+            return
         first_heading = soup.find(["h1", "h2"])
         if first_heading and first_heading.get_text(strip=True) == title.strip():
             return
         h1 = soup.new_tag("h1")
         h1.string = title
         soup.insert(0, h1)
+
+    @staticmethod
+    def _split_long_paragraph(soup: BeautifulSoup, paragraph: Tag, *, threshold: int = 175, chunk_min: int = 88) -> None:
+        if paragraph.find(["img", "pre", "table"]):
+            return
+        full_text = paragraph.get_text()
+        if len(full_text) < threshold:
+            return
+        parts: list[list[object]] = []
+        current: list[object] = []
+        length = 0
+        for node in list(paragraph.contents):
+            if isinstance(node, Tag) and node.name == "br":
+                if current:
+                    parts.append(current)
+                    current = []
+                    length = 0
+                node.extract()
+                continue
+            if isinstance(node, NavigableString):
+                for piece in re.split(r"(?<=[。！？])", str(node)):
+                    if not piece:
+                        continue
+                    current.append(NavigableString(piece))
+                    length += len(piece)
+                    if length >= chunk_min and re.search(r"[。！？]$", piece):
+                        parts.append(current)
+                        current = []
+                        length = 0
+                node.extract()
+            else:
+                current.append(node.extract())
+                length += len(node.get_text() if isinstance(node, Tag) else str(node))
+        if current:
+            parts.append(current)
+        if len(parts) <= 1:
+            paragraph.clear()
+            for item in (parts[0] if parts else []):
+                paragraph.append(item)
+            return
+        for group in parts:
+            new_p = soup.new_tag("p")
+            new_p.attrs = dict(paragraph.attrs)
+            for item in group:
+                new_p.append(item)
+            if new_p.get_text(strip=True) or new_p.find(True):
+                paragraph.insert_before(new_p)
+        paragraph.decompose()
+
+    def _structure_editorial_document(self, soup: BeautifulSoup) -> None:
+        direct_tags = [n for n in soup.contents if isinstance(n, Tag)]
+        prose_count = len([n for n in direct_tags if n.name == "p" and len(n.get_text(strip=True)) >= 20])
+        direct_h2 = [n for n in direct_tags if n.name == "h2" and not n.get("data-toc") and not n.get("data-citations")]
+        direct_h3 = [n for n in direct_tags if n.name == "h3"]
+
+        # 1. Promote top-level H3 chapters when an article uses H3 as its primary chapter level (e.g. Gem drafts)
+        if not direct_h2 and direct_h3 and prose_count >= 2:
+            for h3 in direct_h3:
+                h3.name = "h2"
+            direct_h2 = direct_h3
+
+        if self.theme_name not in _EDITORIAL_THEMES:
+            for p in list(soup.find_all("p", recursive=False)):
+                self._split_long_paragraph(soup, p)
+            return
+
+        # 2. Wrap trailing source / reference block into .editorial-references
+        direct_tags = [n for n in soup.contents if isinstance(n, Tag)]
+        for idx in range(len(direct_tags) - 1, -1, -1):
+            node = direct_tags[idx]
+            if node.name != "p":
+                continue
+            txt = node.get_text(" ", strip=True)
+            if not _REF_LABEL_RE.match(txt):
+                continue
+            after = direct_tags[idx + 1:]
+            if not all(n.name in {"p", "ul", "ol"} and not n.find(["pre", "table"]) for n in after):
+                continue
+            combined_html = str(node) + "".join(str(n) for n in after)
+            if "http://" not in combined_html and "https://" not in combined_html:
+                continue
+            ref_box = soup.new_tag("section")
+            ref_box["class"] = ["editorial-references"]
+            node["class"] = [*(node.get("class") or []), "editorial-references-title"]
+            node.insert_before(ref_box)
+            ref_box.append(node.extract())
+            for tail in after:
+                ref_box.append(tail.extract())
+            break
+
+        # 3. Promote bold-ordinal + <br> takeaway paragraphs into .editorial-point blocks
+        for p in list(soup.find_all("p", recursive=False)):
+            first_child = next(
+                (n for n in p.contents if not isinstance(n, NavigableString) or str(n).strip()),
+                None,
+            )
+            if not (isinstance(first_child, Tag) and first_child.name == "strong"):
+                continue
+            label_txt = first_child.get_text().strip()
+            nxt = first_child.next_sibling
+            while isinstance(nxt, NavigableString) and not str(nxt).strip():
+                nxt = nxt.next_sibling
+            is_short_colon = bool(
+                re.match(r"^[^：:\n]{2,22}[：:]\s*$", label_txt)
+                and not _REF_LABEL_RE.match(label_txt)
+            )
+            if not (isinstance(nxt, Tag) and nxt.name == "br" and (_POINT_TITLE_RE.match(label_txt) or is_short_colon)):
+                continue
+            card = soup.new_tag("section")
+            card["class"] = ["editorial-point"]
+            title_p = soup.new_tag("p")
+            title_p["class"] = ["editorial-point-title"]
+            title_p.append(first_child.extract())
+            nxt.extract()
+            body_p = soup.new_tag("p")
+            body_p["class"] = ["editorial-point-body"]
+            for rem in list(p.contents):
+                body_p.append(rem.extract())
+            if body_p.get_text(strip=True):
+                card.append(title_p)
+                card.append(body_p)
+                self._split_long_paragraph(soup, body_p, threshold=185, chunk_min=90)
+                p.replace_with(card)
+
+        # 4. Wrap opening thesis paragraph (before first H2) into .editorial-lead spine
+        if direct_h2:
+            pre_chapter: list[Tag] = []
+            for n in soup.contents:
+                if not isinstance(n, Tag):
+                    continue
+                if n.name == "h1" or n.get("data-toc"):
+                    continue
+                if n.name in {"h2", "h3"}:
+                    break
+                pre_chapter.append(n)
+            has_existing_card = any(
+                n.name in {"blockquote", "table", "pre", "ul", "ol"}
+                or "callout" in (n.get("class") or [])
+                or "editorial-lead" in (n.get("class") or [])
+                for n in pre_chapter
+            )
+            first_p = next((n for n in pre_chapter if n.name == "p" and not n.find("img")), None)
+            if not has_existing_card and first_p is not None and len(first_p.get_text(strip=True)) >= 40:
+                lead = soup.new_tag("section")
+                lead["class"] = ["editorial-lead"]
+                first_p.insert_before(lead)
+                lead.append(first_p.extract())
+                self._split_long_paragraph(soup, first_p, threshold=185, chunk_min=90)
+
+        # 5. Split remaining brick-wall prose paragraphs for mobile breathing room
+        for p in list(soup.find_all("p", recursive=False)):
+            self._split_long_paragraph(soup, p)
 
     def _decorate_semantic_blocks(self, soup: BeautifulSoup) -> None:
         for section in soup.find_all("section"):
@@ -320,9 +495,11 @@ body {{ margin:0; background:#f3f4f6; }}
             title["class"] = sorted(classes)
 
     def _decorate_headings(self, soup: BeautifulSoup) -> None:
+        h2_idx = 0
         for heading in soup.find_all(["h1", "h2", "h3", "h4"]):
             if heading.find("span", class_="content", recursive=False):
                 continue
+            raw_txt = heading.get_text(" ", strip=True)
             content = soup.new_tag("span")
             content["class"] = ["content"]
             nodes = list(heading.contents)
@@ -330,6 +507,19 @@ body {{ margin:0; background:#f3f4f6; }}
                 content.append(node.extract())
             prefix = soup.new_tag("span")
             prefix["class"] = ["prefix"]
+            if (
+                heading.name == "h2"
+                and self.theme_name in _EDITORIAL_THEMES
+                and not heading.find_parent(attrs={"data-citations": "1"})
+                and not heading.find_parent(class_="citations")
+                and raw_txt not in {"参考链接", "参考资料", "来源与参考"}
+            ):
+                h2_idx += 1
+                if not re.match(r"^(?:0?[1-9]|[1-9]\d|[一二三四五六七八九十]+)[.、：:\s]", raw_txt):
+                    prefix["data-wechat-list-marker"] = "1"
+                    prefix.string = f"{h2_idx:02d}"
+                else:
+                    prefix["style"] = "display:none"
             suffix = soup.new_tag("span")
             suffix["class"] = ["suffix"]
             heading.append(prefix)

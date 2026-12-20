@@ -149,8 +149,8 @@ def test_source_to_wire_guard_detects_damage(damage, match):
 
 
 def test_final_budget_includes_added_references_without_truncating(service):
-    # Fits before export; full source URL deliberately exceeds the final limit.
-    source = '<p>原文<a href="https://example.org/' + "x" * 9_650 + '">来源</a></p>' + "<p>正文</p>" * 1_128
+    # Fits before export; full source URL appended in references deliberately exceeds the visible limit.
+    source = '<p>原文<a href="https://example.org/' + "x" * 9_650 + '">来源</a></p><p>' + "正文" * 5_100 + "</p>"
     assert len(source) < 20_000
     article = Article(title="预算", html=source, markdown="", meta={})
     with pytest.raises(ValueError, match="parts_chars=.*references"):

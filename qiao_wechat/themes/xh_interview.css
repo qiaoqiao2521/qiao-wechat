@@ -230,9 +230,9 @@
 }
 
 #wemd li {
-  display:flex;
+  
   margin-bottom:8px;
-  align-items:flex-start;
+  
   font-size:16px;
   color:#3D3733;
   line-height:1.85;
@@ -263,7 +263,7 @@
 #wemd .citations a {
   font-size:12px;
   color:#8C3A3A;
-  vertical-align:super;
+  vertical-align: baseline;
   margin-left:2px;
 }
 

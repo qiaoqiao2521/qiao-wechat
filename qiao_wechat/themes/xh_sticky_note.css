@@ -215,9 +215,9 @@
 }
 
 #wemd li {
-  display:flex;
+  
   margin-bottom:8px;
-  align-items:flex-start;
+  
   font-size:19px;
   color:#4A3628;
   line-height:1.7;

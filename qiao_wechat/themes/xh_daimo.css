@@ -1,244 +1,317 @@
+/* 大厂 · 暖调研究社论 (Anthropic / OpenAI Research Editorial) */
 #wemd {
-  font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;
-  background:transparent;
-  font-size:15px;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans', 'Helvetica Neue', sans-serif;
+  background: transparent;
+  color: #262320;
+  font-size: 15.5px;
+  line-height: 1.88;
+  letter-spacing: 0.3px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 #wemd h1 {
-  font-size:30px;
-  font-weight:700;
-  color:#1A1A1A;
-  text-align:left;
-  line-height:1.38;
-  letter-spacing:0.3px;
-  margin-top:10px;
-  margin-bottom:30px;
-  font-family:'Source Han Serif SC','Songti SC','Noto Serif CJK SC',Georgia,serif;
+  display: block;
+  font-family: 'Source Han Serif SC', 'Songti SC', 'Noto Serif CJK SC', Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #181614;
+  line-height: 1.4;
+  margin: 0 0 20px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid #E6E0D6;
+}
+
+#wemd .editorial-lead {
+  margin: 0 0 24px;
+  padding: 9px 10px 9px 13px;
+  background: #FAF7F2;
+  border-left: 3px solid #A84320;
+  border-radius: 0 6px 6px 0;
+}
+
+#wemd .editorial-lead p {
+  margin: 0 0 9px;
+  padding: 0;
+  color: #3D3833;
+  font-size: 15px;
+  line-height: 1.82;
+}
+
+#wemd .editorial-lead p:last-child {
+  margin-bottom: 0;
 }
 
 #wemd h2 {
-  font-size:22px;
-  font-weight:700;
-  color:#1A1A1A;
-  line-height:1.45;
-  margin-top:56px;
-  margin-bottom:20px;
-  font-family:'Source Han Serif SC','Songti SC','Noto Serif CJK SC',Georgia,serif;
+  display: block;
+  font-family: 'Source Han Serif SC', 'Songti SC', 'Noto Serif CJK SC', Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #181614;
+  line-height: 1.46;
+  margin: 38px 0 16px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid #E6E0D6;
+}
+
+#wemd h2 .prefix {
+  display: inline-block;
+  background: #A84320;
+  color: #FFFDF9;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-right: 9px;
+  vertical-align: 2px;
+  letter-spacing: 0.5px;
+}
+
+#wemd h2 .content {
+  color: #181614;
+}
+
+#wemd h1 .prefix, #wemd h1 .suffix,
+#wemd h2 .suffix,
+#wemd h3 .prefix, #wemd h3 .suffix,
+#wemd h4 .prefix, #wemd h4 .suffix {
+  display: none;
 }
 
 #wemd h3 {
-  font-size:18px;
-  font-weight:700;
-  color:#B5512F;
-  line-height:1.5;
-  margin-top:34px;
-  margin-bottom:12px;
-  font-family:'Source Han Serif SC','Songti SC','Noto Serif CJK SC',Georgia,serif;
+  display: block;
+  font-family: 'Source Han Serif SC', 'Songti SC', 'Noto Serif CJK SC', Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #8C3618;
+  line-height: 1.52;
+  margin: 26px 0 10px;
+  padding: 0;
 }
 
 #wemd h4 {
-  font-size:16px;
-  font-weight:600;
-  color:#262320;
-  margin-top:24px;
-  margin-bottom:8px;
-  font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #181614;
+  line-height: 1.56;
+  margin: 18px 0 8px;
 }
 
 #wemd p {
-  font-size:16px;
-  color:#262320;
-  line-height:1.9;
-  margin-top:0;
-  margin-bottom:22px;
-  letter-spacing:0.2px;
-  font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;
-}
-
-#wemd blockquote {
-  border-left:2px solid #B5512F;
-  background:transparent;
-  padding:2px 0 2px 20px;
-  margin-top:28px;
-  margin-bottom:28px;
-  border-radius:0;
-  font-size:18px;
-  color:#4A453E;
-  line-height:1.7;
-  font-family:'Source Han Serif SC','Songti SC','Noto Serif CJK SC',Georgia,serif;
-}
-
-#wemd blockquote p {
-  font-size:18px;
-  color:#4A453E;
-  line-height:1.7;
-  margin-bottom:0;
-  background:transparent;
-  font-family:'Source Han Serif SC','Songti SC','Noto Serif CJK SC',Georgia,serif;
+  font-size: 15.5px;
+  color: #262320;
+  line-height: 1.88;
+  margin: 0 0 18px;
+  padding: 0;
+  text-align: left;
 }
 
 #wemd strong {
-  font-weight:700;
-  color:#B5512F;
+  font-weight: 700;
+  color: #A84320;
+}
+
+#wemd h1 strong, #wemd h2 strong, #wemd h3 strong {
+  color: inherit;
 }
 
 #wemd em {
-  font-style:italic;
-  color:#262320;
-  font-family:'Source Han Serif SC','Songti SC','Noto Serif CJK SC',Georgia,serif;
+  font-style: italic;
+  color: #57524C;
 }
 
 #wemd a {
-  color:#B5512F;
-  text-decoration:none;
-  border-bottom:1px solid #E2C9BC;
+  color: #8C3618;
+  text-decoration: none;
+  border-bottom: 1px solid #DFC3B4;
+  word-break: break-all;
 }
 
-#wemd img {
-  max-width:100%;
-  border-radius:8px;
-  display:block;
-  margin:0 auto;
-  box-shadow:0 1px 3px rgba(0,0,0,0.07);
+#wemd .editorial-point {
+  margin: 18px 0;
+  padding: 9px 10px 9px 13px;
+  background: #FAF7F2;
+  border-left: 3px solid #C26D4A;
+  border-radius: 0 6px 6px 0;
 }
 
-#wemd figure {
-  background:transparent;
-  padding:0;
-  margin-top:22px;
-  margin-bottom:22px;
+#wemd .editorial-point-title {
+  margin: 0 0 5px;
+  padding: 0;
+  font-family: 'Source Han Serif SC', 'Songti SC', 'Noto Serif CJK SC', Georgia, serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: #181614;
 }
 
-#wemd hr {
-  margin-top:44px;
-  margin-bottom:44px;
-  border:none;
-  border-top:1px solid #ECE8E0;
-  height:0;
+#wemd .editorial-point-title strong {
+  color: #A84320;
+}
+
+#wemd .editorial-point-body {
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.84;
+  color: #262320;
+}
+
+#wemd .editorial-point p:last-child {
+  margin-bottom: 0;
+}
+
+#wemd blockquote {
+  margin: 20px 0;
+  padding: 8px 10px 8px 13px;
+  background: #FAF7F2;
+  border-left: 3px solid #A84320;
+  border-radius: 0 6px 6px 0;
+  color: #3D3833;
+}
+
+#wemd blockquote p {
+  font-size: 15px;
+  color: #3D3833;
+  line-height: 1.82;
+  margin: 0 0 8px;
+}
+
+#wemd blockquote p:last-child {
+  margin-bottom: 0;
 }
 
 #wemd code {
-  background:#F4F1EA;
-  padding:2px 6px;
-  border-radius:4px;
-  font-size:14px;
-  color:#9B4527;
-  font-family:'SF Mono',Consolas,Menlo,monospace;
+  background: #F3EFE6;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 0.88em;
+  color: #8C3618;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 
 #wemd pre {
-  background:#262320;
-  color:#F4F1EA;
-  padding:18px;
-  border-radius:0;
-  overflow-x:auto;
-  margin-top:0;
-  margin-bottom:0;
-  font-size:13.5px;
-  line-height:1.7;
+  background: #23201D;
+  color: #F5F2EB;
+  border-top: 3px solid #A84320;
+  padding: 13px 13px;
+  border-radius: 8px;
+  margin: 18px 0;
+  font-size: 12.5px;
+  line-height: 1.66;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   white-space: pre-wrap;
-  word-wrap:break-word;
   word-break: break-all;
 }
 
 #wemd pre code {
-  background:none;
-  padding:0;
-  color:#F4F1EA;
-  font-size:13.5px;
-  font-family:'SF Mono',Consolas,Menlo,monospace;
+  background: transparent;
+  padding: 0;
+  color: #F5F2EB;
+  font-size: inherit;
   white-space: pre-wrap;
   word-break: break-all;
 }
 
+#wemd figure {
+  background: transparent;
+  padding: 0;
+  margin: 22px 0;
+}
+
+#wemd img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+  margin: 0 auto;
+}
+
+#wemd figcaption {
+  color: #57524C;
+  font-size: 12.5px;
+  line-height: 1.65;
+  text-align: center;
+  margin-top: 8px;
+}
+
 #wemd table {
-  width:100%;
-  border-collapse:collapse;
-  margin-top:24px;
-  margin-bottom:24px;
-  font-size:14.5px;
-  font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 13.5px;
 }
 
 #wemd th {
-  background:transparent;
-  padding:11px 12px;
-  border-bottom:2px solid #1A1A1A;
-  text-align:left;
-  font-weight:700;
-  color:#1A1A1A;
+  background: #FAF7F2;
+  padding: 9px 8px;
+  border-top: 2px solid #181614;
+  border-bottom: 1.5px solid #E6E0D6;
+  text-align: left;
+  font-weight: 700;
+  color: #181614;
 }
 
 #wemd td {
-  padding:11px 12px;
-  border-bottom:1px solid #ECE8E0;
-  color:#262320;
+  padding: 9px 8px;
+  border-bottom: 1px solid #E6E0D6;
+  color: #262320;
+  vertical-align: top;
 }
 
 #wemd ul, #wemd ol {
-  margin-top:18px;
-  margin-bottom:18px;
+  margin: 14px 0 20px;
+  padding-left: 1.25em;
 }
 
 #wemd li {
-  display:flex;
-  margin-bottom:12px;
-  align-items:flex-start;
-  font-size:16px;
-  color:#262320;
-  line-height:1.85;
-  font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;
+  margin: 8px 0;
+  font-size: 15.5px;
+  color: #262320;
+  line-height: 1.85;
 }
 
-#wemd section.citations {
-  margin-top:40px;
-  padding-top:18px;
-  border-top:1px solid #ECE8E0;
+#wemd hr {
+  margin: 30px 0;
+  border: 0;
+  border-top: 1px solid #E6E0D6;
 }
 
-#wemd .citations h2 {
-  font-size:13px;
-  font-weight:bold;
-  color:#857F76;
-  margin-bottom:10px;
-  font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;
-}
-
-#wemd .citations li {
-  font-size:13px;
-  color:#857F76;
-  margin-bottom:6px;
-  line-height:1.6;
-  word-break:break-all;
-}
-
-#wemd .citations a {
-  font-size:12px;
-  color:#B5512F;
-  vertical-align:super;
-  margin-left:2px;
-}
-
-#wemd section.callout {
-  background:#F4F1EA;
-  border-left:2px solid #B5512F;
-  padding:16px 18px;
-  margin-top:18px;
-  margin-bottom:18px;
-  border-radius:0 6px 6px 0;
+#wemd .callout {
+  border-left: 3px solid #A84320;
+  background: #FAF7F2;
+  padding: 9px 10px 9px 13px;
+  border-radius: 0 6px 6px 0;
+  margin: 20px 0;
 }
 
 #wemd .callout-title {
-  font-weight:700;
-  color:#B5512F;
-  margin-bottom:6px;
-  font-size:15px;
-  font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;
+  font-weight: 700;
+  color: #181614;
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 1.65;
 }
 
-#wemd .callout p:not(.callout-title) {
-  font-size:14px;
-  color:#4A453E;
-  line-height:1.8;
-  font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;
+#wemd .editorial-references, #wemd .citations {
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 1px solid #E6E0D6;
+  font-size: 13.5px;
+  color: #57524C;
+}
+
+#wemd .editorial-references p {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #57524C;
+}
+
+#wemd .editorial-references-title strong {
+  color: #181614;
 }

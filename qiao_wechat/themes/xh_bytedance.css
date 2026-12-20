@@ -1,278 +1,317 @@
+/* 极客深空 · 现代科技杂志 (Obsidian Badge + Warm Amber Bold, Non-Link Emphasis) */
 #wemd {
-  background:transparent;
-  font-size:15px;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans', 'Helvetica Neue', sans-serif;
+  background: transparent;
+  color: #27272A;
+  font-size: 15.5px;
+  line-height: 1.88;
+  letter-spacing: 0.3px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 #wemd h1 {
-  font-size:22px;
-  font-weight:600;
-  color:#1d2129;
-  text-align:center;
-  letter-spacing:0.1em;
-  line-height:1.2;
-  padding:10px 24px;
-  background:linear-gradient(to right, rgba(22,119,255,0.02), rgba(5,212,205,0.05), rgba(22,119,255,0.02));
-  border-radius:4px;
-  border-top:3px solid #1677FF;
-  border-bottom:1px solid rgba(5,212,205,0.5);
-  margin-top:24px;
-  margin-bottom:24px;
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans', 'Helvetica Neue', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #141417;
+  line-height: 1.4;
+  margin: 0 0 20px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid #E4E4E7;
+}
+
+#wemd .editorial-lead {
+  margin: 0 0 24px;
+  padding: 9px 10px 9px 13px;
+  background: #F8FAFC;
+  border-left: 3px solid #18181B;
+  border-radius: 0 6px 6px 0;
+}
+
+#wemd .editorial-lead p {
+  margin: 0 0 9px;
+  padding: 0;
+  color: #334155;
+  font-size: 15px;
+  line-height: 1.82;
+}
+
+#wemd .editorial-lead p:last-child {
+  margin-bottom: 0;
 }
 
 #wemd h2 {
-  font-size:20px;
-  font-weight:600;
-  color:#ffffff;
-  text-align:center;
-  letter-spacing:0.1em;
-  line-height:1.4;
-  padding:6px 22px;
-  background:linear-gradient(135deg, #1677FF, #05D4CD);
-  border-radius:8px 24px 8px 24px;
-  box-shadow:0 4px 12px rgba(5,212,205,0.15);
-  margin-top:48px;
-  margin-bottom:24px;
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans', 'Helvetica Neue', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #141417;
+  line-height: 1.46;
+  margin: 38px 0 16px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid #E4E4E7;
+}
+
+#wemd h2 .prefix {
+  display: inline-block;
+  background: #18181B;
+  color: #FBBF24;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-right: 9px;
+  vertical-align: 2px;
+  letter-spacing: 0.5px;
+}
+
+#wemd h2 .content {
+  color: #141417;
+}
+
+#wemd h1 .prefix, #wemd h1 .suffix,
+#wemd h2 .suffix,
+#wemd h3 .prefix, #wemd h3 .suffix,
+#wemd h4 .prefix, #wemd h4 .suffix {
+  display: none;
 }
 
 #wemd h3 {
-  font-size:18px;
-  font-weight:600;
-  color:#1677FF;
-  line-height:1.6;
-  padding:8px 16px 8px 12px;
-  border-left:3px solid #1677FF;
-  border-radius:6px;
-  background:linear-gradient(to right, rgba(22,119,255,0.08), rgba(5,212,205,0.03));
-  border-right:1px solid rgba(22,119,255,0.1);
-  border-top:1px solid rgba(22,119,255,0.1);
-  margin-top:32px;
-  margin-bottom:12px;
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans', 'Helvetica Neue', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #18181B;
+  line-height: 1.52;
+  margin: 26px 0 10px;
+  padding: 0;
 }
 
 #wemd h4 {
-  font-size:17px;
-  font-weight:bold;
-  color:#1677FF;
-  border-left:2px solid #1677FF;
-  padding:0 0 0 8px;
-  margin-top:24px;
-  margin-bottom:8px;
-  line-height:1.3;
-}
-
-#wemd h5 {
-  font-size:16px;
-  font-weight:bold;
-  color:#555555;
-  padding:0;
-  margin-top:20px;
-  margin-bottom:6px;
-  line-height:1.3;
-}
-
-#wemd h6 {
-  font-size:15px;
-  font-weight:bold;
-  color:#888888;
-  padding:0;
-  margin-top:16px;
-  margin-bottom:6px;
-  line-height:1.3;
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #141417;
+  line-height: 1.56;
+  margin: 18px 0 8px;
 }
 
 #wemd p {
-  font-size:16px;
-  color:#4e5969;
-  line-height:1.8;
-  margin-top:0;
-  margin-bottom:19px;
-  letter-spacing:0.5px;
-  text-align:justify;
-}
-
-#wemd blockquote {
-  border-left:4px solid #05D4CD;
-  background:rgba(22,119,255,0.06);
-  padding:16px 16px 16px 32px;
-  margin-top:24px;
-  margin-bottom:24px;
-  border-radius:6px;
-  font-size:15px;
-  color:#4e5969;
-  line-height:1.8;
-  border-bottom:0.2px solid rgba(5,212,205,0.1);
-  border-top:0.2px solid rgba(5,212,205,0.1);
-  border-right:0.2px solid rgba(5,212,205,0.1);
-}
-
-#wemd blockquote p {
-  font-size:15px;
-  color:#4e5969;
-  line-height:1.8;
-  margin-bottom:0;
+  font-size: 15.5px;
+  color: #27272A;
+  line-height: 1.88;
+  margin: 0 0 18px;
+  padding: 0;
+  text-align: left;
 }
 
 #wemd strong {
-  font-weight:600;
-  color:#1677FF;
+  font-weight: 700;
+  color: #B45309;
+}
+
+#wemd h1 strong, #wemd h2 strong, #wemd h3 strong {
+  color: inherit;
 }
 
 #wemd em {
-  font-style:italic;
-  color:#05D4CD;
+  font-style: italic;
+  color: #52525B;
 }
 
 #wemd a {
-  color:#1677FF;
-  text-decoration:none;
+  color: #1D4ED8;
+  text-decoration: none;
+  border-bottom: 1px solid #93C5FD;
+  word-break: break-all;
 }
 
-#wemd img {
-  max-width:100%;
-  border-radius:8px;
-  display:block;
-  box-shadow:0 4px 12px rgba(22,119,255,0.1);
+#wemd .editorial-point {
+  margin: 18px 0;
+  padding: 9px 10px 9px 13px;
+  background: #FAFAFA;
+  border-left: 3px solid #D97706;
+  border-radius: 0 6px 6px 0;
 }
 
-#wemd figure {
-  background:#ffffff;
-  border-radius:10px;
-  padding:4px;
-  margin-top:10px;
-  margin-bottom:10px;
+#wemd .editorial-point-title {
+  margin: 0 0 5px;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans', 'Helvetica Neue', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: #141417;
 }
 
-#wemd hr {
-  margin-top:40px;
-  margin-bottom:40px;
-  height:2px;
-  background:linear-gradient(to right, rgba(22,119,255,0), #1677FF, #05D4CD, rgba(5,212,205,0));
-  border:none;
+#wemd .editorial-point-title strong {
+  color: #B45309;
+}
+
+#wemd .editorial-point-body {
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.84;
+  color: #27272A;
+}
+
+#wemd .editorial-point p:last-child {
+  margin-bottom: 0;
+}
+
+#wemd blockquote {
+  margin: 20px 0;
+  padding: 8px 10px 8px 13px;
+  background: #F8FAFC;
+  border-left: 3px solid #18181B;
+  border-radius: 0 6px 6px 0;
+  color: #334155;
+}
+
+#wemd blockquote p {
+  font-size: 15px;
+  color: #334155;
+  line-height: 1.82;
+  margin: 0 0 8px;
+}
+
+#wemd blockquote p:last-child {
+  margin-bottom: 0;
 }
 
 #wemd code {
-  background:rgba(5,212,205,0.1);
-  padding:3px 6px;
-  border-radius:4px;
-  font-size:90%;
-  color:#05D4CD;
-  font-family:'SFMono-Regular', Consolas, Menlo, monospace;
+  background: #F1F5F9;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 0.88em;
+  color: #0F2942;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 
 #wemd pre {
-  background:#f7f8fa;
-  color:#1d2129;
-  padding:19px;
-  border-radius:0;
-  overflow-x:auto;
-  margin-top:0;
-  margin-bottom:0;
-  font-size:14px;
-  line-height:1.5;
+  background: #14171F;
+  color: #F1F5F9;
+  border-top: 3px solid #F59E0B;
+  padding: 13px 13px;
+  border-radius: 8px;
+  margin: 18px 0;
+  font-size: 12.5px;
+  line-height: 1.66;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   white-space: pre-wrap;
-  word-wrap:break-word;
   word-break: break-all;
 }
 
 #wemd pre code {
-  background:none;
-  padding:0;
-  color:#1d2129;
-  font-size:14px;
-  font-family:'SFMono-Regular', Consolas, Menlo, monospace;
+  background: transparent;
+  padding: 0;
+  color: #F1F5F9;
+  font-size: inherit;
   white-space: pre-wrap;
   word-break: break-all;
 }
 
+#wemd figure {
+  background: transparent;
+  padding: 0;
+  margin: 22px 0;
+}
+
+#wemd img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+  margin: 0 auto;
+}
+
+#wemd figcaption {
+  color: #52525B;
+  font-size: 12.5px;
+  line-height: 1.65;
+  text-align: center;
+  margin-top: 8px;
+}
+
 #wemd table {
-  width:100%;
-  border-collapse:separate;
-  margin-top:24px;
-  margin-bottom:24px;
-  font-size:15px;
-  border-spacing:0;
-  border-radius:8px;
-  overflow:hidden;
-  box-shadow:0 2px 8px rgba(0,0,0,0.05);
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 13.5px;
 }
 
 #wemd th {
-  background:linear-gradient(to right, rgba(22,119,255,0.05), rgba(5,212,205,0.05));
-  padding:12px 16px;
-  border-bottom:1px solid rgba(5,212,205,0.1);
-  text-align:left;
-  font-weight:600;
-  color:#1677FF;
+  background: #F8FAFC;
+  padding: 9px 8px;
+  border-top: 2px solid #141417;
+  border-bottom: 1.5px solid #E4E4E7;
+  text-align: left;
+  font-weight: 700;
+  color: #141417;
 }
 
 #wemd td {
-  padding:10px 16px;
-  border-bottom:1px solid rgba(0,0,0,0.05);
-  color:#4e5969;
+  padding: 9px 8px;
+  border-bottom: 1px solid #E4E4E7;
+  color: #27272A;
+  vertical-align: top;
 }
 
 #wemd ul, #wemd ol {
-  margin-top:24px;
-  margin-bottom:24px;
+  margin: 14px 0 20px;
+  padding-left: 1.25em;
 }
 
 #wemd li {
-  display:flex;
-  margin-bottom:8px;
-  align-items:flex-start;
-  font-size:16px;
-  color:#4e5969;
-  line-height:1.75;
-  letter-spacing:0.5px;
+  margin: 8px 0;
+  font-size: 15.5px;
+  color: #27272A;
+  line-height: 1.85;
 }
 
-#wemd section.citations {
-  margin-top:32px;
-  padding-top:16px;
-  border-top:1px dashed rgba(5,212,205,0.3);
+#wemd hr {
+  margin: 30px 0;
+  border: 0;
+  border-top: 1px solid #E4E4E7;
 }
 
-#wemd .citations h2 {
-  font-size:14px;
-  font-weight:bold;
-  color:#999999;
-  margin-bottom:12px;
-}
-
-#wemd .citations li {
-  font-size:13px;
-  color:#999999;
-  margin-bottom:6px;
-  line-height:1.6;
-  word-break:break-all;
-}
-
-#wemd .citations a {
-  font-size:12px;
-  color:#1677FF;
-  vertical-align:super;
-  margin-left:2px;
-}
-
-#wemd section.callout {
-  background:linear-gradient(to right, rgba(22,119,255,0.05), rgba(5,212,205,0.03));
-  border-left:4px solid #05D4CD;
-  padding:16px;
-  margin-top:16px;
-  margin-bottom:16px;
-  border-radius:0 6px 6px 0;
+#wemd .callout {
+  border-left: 3px solid #18181B;
+  background: #F8FAFC;
+  padding: 9px 10px 9px 13px;
+  border-radius: 0 6px 6px 0;
+  margin: 20px 0;
 }
 
 #wemd .callout-title {
-  font-weight:600;
-  color:#1677FF;
-  margin-bottom:8px;
-  font-size:15px;
+  font-weight: 700;
+  color: #141417;
+  margin: 0 0 6px;
+  font-size: 15px;
+  line-height: 1.65;
 }
 
-#wemd .callout p:not(.callout-title) {
-  font-size:14px;
-  color:#4e5969;
-  line-height:1.8;
-  letter-spacing:0.3px;
+#wemd .editorial-references, #wemd .citations {
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 1px solid #E4E4E7;
+  font-size: 13.5px;
+  color: #52525B;
+}
+
+#wemd .editorial-references p {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #52525B;
+}
+
+#wemd .editorial-references-title strong {
+  color: #141417;
 }

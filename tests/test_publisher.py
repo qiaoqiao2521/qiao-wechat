@@ -533,6 +533,11 @@ def test_create_wechat_draft_blocks_rendered_obsidian_artifacts(monkeypatch):
 def test_publish_pending_to_draftbox_blocks_medium_risk_copy(tmp_path: Path):
     db = _session()
     settings = Settings(
+        database_url=f"sqlite:///{tmp_path / 'test.db'}",
+        output_dir=tmp_path / "outputs",
+        upload_dir=tmp_path / "uploads",
+        article_outbox_dir=tmp_path / "article_outbox",
+        video_outbox_dir=tmp_path / "video_outbox",
         wechat_pending_dir=tmp_path / "pending",
         wechat_draft_dir=tmp_path / "draft",
         wechat_published_backup_dir=tmp_path / "published",

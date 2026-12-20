@@ -266,6 +266,9 @@ class PublishService:
         article = self._article(article_id)
         account = self._require_account(article)
         # Validation must precede duplicate reuse as well as any remote uploads.
+        if "lifegame_source_base_title" in (article.meta or {}):
+            raise ValueError("The server manuscript has edits. Preview and approve this version in LifeGame first.")
+        self._check_mobile_submission(article.id)
         # Otherwise an invalid edited digest could reuse an old successful job.
         old_unknown_key = (article.meta or {}).get("draft_request_key")
         if not force_new and old_unknown_key and (article.meta or {}).get("draft_outcome") == "unknown":
@@ -278,6 +281,11 @@ class PublishService:
                                   meta_patch={"draft_outcome": "failed", "draft_failure_stage": "prepare"})
             raise
         with _draft_lock(request_key):
+            delivered = (article.meta or {}).get("lifegame_draft_revision")
+            if not force_new and delivered and article.wx_draft_media_id:
+                from .manuscripts import delivery_revision
+                if delivered == delivery_revision(article, article.meta):
+                    return article
             return self._create_wechat_draft_locked(
                 article,
                 account,
@@ -286,6 +294,18 @@ class PublishService:
                 force_reupload_cover=force_reupload_cover,
                 force_new=force_new,
             )
+
+    def _check_mobile_submission(self, article_id: int) -> None:
+        connection = self.session.connection()
+        if connection.dialect.name != "sqlite":
+            return
+        table = connection.exec_driver_sql(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='article_source_deliveries'"
+        ).scalar()
+        if table and connection.exec_driver_sql(
+            "SELECT 1 FROM article_source_deliveries WHERE article_id=?", (article_id,)
+        ).scalar():
+            raise ValueError("A LifeGame draft submission is awaiting reconciliation. Check its existing receipt.")
 
     def _create_wechat_draft_locked(
         self,
@@ -322,6 +342,8 @@ class PublishService:
         )
         job.request_key = request_key
         self.session.flush()
+        # The flushed job holds SQLite's writer lock through the remote submission.
+        self._check_mobile_submission(article.id)
         submitted = False
         try:
             digest = article.digest if article.digest is not None else self._auto_digest(article.markdown or article.html or "")
@@ -606,8 +628,9 @@ class PublishService:
     def _validate_draft_content(content: str | None) -> None:
         if not content:
             raise ValueError("WeChat draft content is required")
-        if len(content) >= MAX_CONTENT_CHARS or len(content.encode("utf-8")) >= MAX_CONTENT_BYTES:
-            budget = html_budget(content)
+        budget = html_budget(content)
+        visible_chars = budget["parts_chars"]["body"] + budget["parts_chars"]["references"]
+        if visible_chars >= MAX_CONTENT_CHARS or budget["utf8_bytes"] >= MAX_CONTENT_BYTES:
             raise ValueError(
                 "WeChat draft content must be under 20000 characters and under 1MB; "
                 f"chars={budget['chars']}, utf8_bytes={budget['utf8_bytes']}, "
@@ -725,6 +748,8 @@ class PublishService:
                     continue
 
                 paragraph = soup.new_tag("p")
+                if list_node.get("style") or items[0].get("style"):
+                    paragraph["style"] = "margin:12px 0 18px;font-size:15px;line-height:1.85;color:#334155;"
                 for index, item in enumerate(items, start=1):
                     if index > 1:
                         paragraph.append(soup.new_tag("br"))

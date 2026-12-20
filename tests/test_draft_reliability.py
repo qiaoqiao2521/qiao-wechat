@@ -231,6 +231,27 @@ def test_content_revision_change_creates_new_draft(db, article, inject):
     assert len(inject.calls) == 2, "内容修订应产生新草稿而不是复用"
 
 
+def test_mobile_pending_and_delivered_draft_shared_with_publisher(db, article, inject):
+    service = PublishService(db)
+    db.execute(text("CREATE TABLE article_source_deliveries(article_id INTEGER PRIMARY KEY,operation_id TEXT)"))
+    db.execute(text("INSERT INTO article_source_deliveries VALUES(:id, 'fixture-request')"), {"id":article.id})
+    db.commit()
+    with pytest.raises(ValueError, match="reconciliation"):
+        service.create_wechat_draft(article.id, force_new=True)
+    assert inject.calls == []
+    db.execute(text("DELETE FROM article_source_deliveries"))
+    article.wx_draft_media_id = "existing-mobile-draft"
+    from qiao_wechat.services.manuscripts import delivery_revision
+    article.meta = {"lifegame_draft_revision": delivery_revision(article, article.meta)}
+    db.commit()
+    assert service.create_wechat_draft(article.id).wx_draft_media_id == "existing-mobile-draft"
+    assert inject.calls == []
+    article.markdown += "New version from another source."
+    db.commit()
+    service.create_wechat_draft(article.id)
+    assert inject.calls == ["add_draft"]
+
+
 def test_legacy_sqlite_migration_adds_columns_without_data_loss(tmp_path):
     """旧版 SQLite 库（无新列）经 init_db 迁移补列且数据保留。"""
     legacy_path = tmp_path / "legacy.db"

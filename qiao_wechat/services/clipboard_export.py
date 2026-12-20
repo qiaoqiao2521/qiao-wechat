@@ -7,6 +7,7 @@ import re
 from bs4 import BeautifulSoup, NavigableString
 
 from .html_normalizer import HtmlNormalizer
+from ..limits import MAX_CONTENT_CHARS
 from .wechat_export import export_source_links, html_budget, semantic_snapshot, validate_preserved, _safe_http_url
 
 # This is the supported static component contract, not a claim about every
@@ -69,7 +70,8 @@ def prepare_clipboard_export(content: str) -> dict:
     _check_static_fragment(BeautifulSoup(exported, 'html.parser'))
     validate_preserved(original, exported)
     budget = html_budget(exported)
-    if budget['remaining_chars'] < 0 or budget['remaining_utf8_bytes'] < 0:
+    visible_chars = budget['parts_chars']['body'] + budget['parts_chars']['references']
+    if visible_chars >= MAX_CONTENT_CHARS or budget['remaining_utf8_bytes'] < 0:
         raise ValueError('Article layout exceeds the shared WeChat export budget')
     return {'html': exported, 'plain_text': _plain_text(exported),
             'html_sha256': hashlib.sha256(exported.encode()).hexdigest(), 'budget': budget}

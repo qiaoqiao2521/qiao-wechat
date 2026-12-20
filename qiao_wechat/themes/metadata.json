@@ -152,32 +152,32 @@
   "wechat_standard_v2": {
     "built_in": true,
     "created_at": "2026-05-12T00:00:00+00:00",
-    "description": "Standard WeChat article theme v2 with refined body rhythm, clean structural headings, and no outer card shell.",
-    "display_name": "WeChat Standard v2",
+    "description": "微信翡翠绿竖线 + 原生蓝链 + 极简灰底引用与水平细线表，克制耐看，适合任意通用深度长文。",
+    "display_name": "微信原生精排 v2",
     "preview_cover": null,
     "source": "qiao-wechat",
     "source_url": null,
     "tags": [
-      "standard",
-      "wechat",
-      "typography"
+      "微信原生",
+      "通用长文",
+      "清爽"
     ],
-    "updated_at": "2026-05-12T00:00:00+00:00"
+    "updated_at": "2026-11-18T05:10:00+08:00"
   },
   "wemd_card": {
     "built_in": true,
     "created_at": "2026-04-28T00:00:00+00:00",
-    "description": "Card-like WeMD-inspired article theme with white content blocks and soft shadows.",
-    "display_name": "WeMD Card",
+    "description": "【Slot 2 爆款情报主力】曜石黑标题卡 + 暖琥珀荧光重点，节奏锋利，适合 HN 热榜、开源爆款与算力情报。",
+    "display_name": "黑金极客卡片",
     "preview_cover": null,
     "source": "qiao-wechat",
     "source_url": null,
     "tags": [
-      "card",
-      "wemd-like",
-      "wechat"
+      "HN情报",
+      "黑金",
+      "卡片"
     ],
-    "updated_at": "2026-04-28T00:00:00+00:00"
+    "updated_at": "2026-11-18T05:10:00+08:00"
   },
   "wemd_clean": {
     "built_in": true,
@@ -351,12 +351,13 @@
   "xh_bytedance": {
     "built_in": false,
     "created_at": "2026-09-13T19:12:37+00:00",
-    "description": "字节蓝青渐变 #1677FF/#05D4CD，渐变胶囊标题，科技商务感，适合 SaaS 产品、技术方案介绍",
-    "display_name": "字节蓝",
+    "description": "【Slot 2 爆款情报主力】曜石黑金 01/02 章节徽标 + 琥珀赤铜重点字（不与蓝链混淆）+ 暗色终端代码窗。",
+    "display_name": "极客黑金 · 现代科技志",
     "preview_cover": null,
     "source": "xiaohu-wechat-format",
     "source_url": "https://github.com/xiaohuailabs/xiaohu-wechat-format",
     "tags": [
+      "常用精选",
       "xiaohu",
       "imported"
     ],
@@ -379,12 +380,13 @@
   "xh_claude_scroll": {
     "built_in": false,
     "created_at": "2026-09-13T19:12:37+00:00",
-    "description": "橘棕衬线书卷风，借鉴 github.com/GordenSun/WX 的 Claude 主题。主色 #C96442 呼应 Claude CLI 色带，配暖米底 #FAF9F6 + 墨棕正文 #3D2E20 + Songti SC 衬线，适合深度文/读书笔记/方法拆解。H1 下划居中、H2 左竖条、blockquote 左条柔底、pre 暖纸本、hr 菱形装饰。",
-    "display_name": "Claude 书卷",
+    "description": "通体人文衬线 + 暖褐编号章 + 陶橘重点字 + 暖羊皮纸导语引线。",
+    "display_name": "Claude 书卷 · 暖调深读",
     "preview_cover": null,
     "source": "xiaohu-wechat-format",
     "source_url": "https://github.com/xiaohuailabs/xiaohu-wechat-format",
     "tags": [
+      "常用精选",
       "xiaohu",
       "imported"
     ],
@@ -435,12 +437,13 @@
   "xh_daimo": {
     "built_in": false,
     "created_at": "2026-09-13T19:12:37+00:00",
-    "description": "大模型公司高端风:暖白底+赭橙克制点缀+衬线大标题+极致留白+零公众号装饰",
-    "display_name": "大厂",
+    "description": "【Slot 1 大厂前沿主力】思源宋体衬线标题 + 01/02 赭石编号章 + 暖陶橘重点字 + 暖调导语引线，OpenAI / Anthropic 官方深度长文质感。",
+    "display_name": "大厂 · 官方研究社论",
     "preview_cover": null,
     "source": "xiaohu-wechat-format",
     "source_url": "https://github.com/xiaohuailabs/xiaohu-wechat-format",
     "tags": [
+      "常用精选",
       "xiaohu",
       "imported"
     ],
@@ -589,16 +592,17 @@
   "xh_github": {
     "built_in": false,
     "created_at": "2026-09-13T19:12:38+00:00",
-    "description": "GitHub 蓝 #0969DA 强调，灰色边框系统，白底开发者风格，适合技术博客、代码分享",
-    "display_name": "GitHub",
+    "description": "GitHub Primer 蓝灰边框体系 + 行内代码胶囊与 #0d1117 代码窗，适合 Linux 运维、CLI 与开源仓库指南。",
+    "display_name": "GitHub 开发者文档",
     "preview_cover": null,
     "source": "xiaohu-wechat-format",
     "source_url": "https://github.com/xiaohuailabs/xiaohu-wechat-format",
     "tags": [
-      "xiaohu",
-      "imported"
+      "Linux运维",
+      "GitHub",
+      "代码"
     ],
-    "updated_at": "2026-09-13T19:12:38+00:00"
+    "updated_at": "2026-11-18T05:10:00+08:00"
   },
   "xh_glass_light": {
     "built_in": false,
@@ -855,12 +859,13 @@
   "xh_kami_ink": {
     "built_in": false,
     "created_at": "2026-09-13T19:12:38+00:00",
-    "description": "Kami 纸系·墨蓝。宋体衬线+极浅暖白底+墨蓝 #27548A 点缀，加粗渐变下划高亮、❖ 装饰分隔。沉稳专业，适合深度解读、研报、严肃长文",
-    "display_name": "纸墨",
+    "description": "Kami 纸系墨蓝编号章 + 宋体衬线标题 + 赤褐重点字，沉稳耐读。",
+    "display_name": "纸墨 · 墨蓝架构深读",
     "preview_cover": null,
     "source": "xiaohu-wechat-format",
     "source_url": "https://github.com/xiaohuailabs/xiaohu-wechat-format",
     "tags": [
+      "常用精选",
       "xiaohu",
       "imported"
     ],
@@ -869,16 +874,18 @@
   "xh_kami_pine": {
     "built_in": false,
     "created_at": "2026-09-13T19:12:38+00:00",
-    "description": "Kami 纸系·松绿。宋体衬线+极浅暖白底+松绿 #3F7A5C 点缀，墨绿正文+渐变下划高亮、❧ 装饰分隔。清润自然，适合思考随笔、方法拆解、慢读长文",
-    "display_name": "纸松",
+    "description": "【Slot 3 个人经验主力】Kami 纸系青松风：宋体衬线标题 + 01/02 松绿徽标与纯正松绿重点字。",
+    "display_name": "青松书卷 · 实战手记",
     "preview_cover": null,
     "source": "xiaohu-wechat-format",
     "source_url": "https://github.com/xiaohuailabs/xiaohu-wechat-format",
     "tags": [
-      "xiaohu",
-      "imported"
+      "常用精选",
+      "个人经验",
+      "青松",
+      "SOP"
     ],
-    "updated_at": "2026-09-13T19:12:38+00:00"
+    "updated_at": "2026-11-18T05:10:00+08:00"
   },
   "xh_lavender_dream": {
     "built_in": false,
@@ -1079,12 +1086,13 @@
   "xh_notion_doc": {
     "built_in": false,
     "created_at": "2026-09-13T19:12:38+00:00",
-    "description": "Notion 风格：灰阶文字 #37352F + 红色行内代码 + 浅灰 callout，零装饰，科技读者的熟悉感",
-    "display_name": "极简文档",
+    "description": "Notion 灰阶编号章 + 经典红字行内代码 + 暖灰导语块。",
+    "display_name": "Notion · 极简知识库",
     "preview_cover": null,
     "source": "xiaohu-wechat-format",
     "source_url": "https://github.com/xiaohuailabs/xiaohu-wechat-format",
     "tags": [
+      "常用精选",
       "xiaohu",
       "imported"
     ],
@@ -1191,16 +1199,18 @@
   "xh_sspai": {
     "built_in": false,
     "created_at": "2026-09-13T19:12:39+00:00",
-    "description": "少数派红 #D71A1B 强调，衬线体标题，清爽白底，适合数码评测、效率工具分享",
-    "display_name": "少数派",
+    "description": "少数派朱砂红 01/02 章节徽标 + 纯正朱红重点字，适合 Web 产品与效率评测。",
+    "display_name": "少数派 · 朱红产品志",
     "preview_cover": null,
     "source": "xiaohu-wechat-format",
     "source_url": "https://github.com/xiaohuailabs/xiaohu-wechat-format",
     "tags": [
-      "xiaohu",
-      "imported"
+      "常用精选",
+      "Web产品",
+      "少数派",
+      "效率"
     ],
-    "updated_at": "2026-09-13T19:12:39+00:00"
+    "updated_at": "2026-11-18T05:10:00+08:00"
   },
   "xh_sticky_note": {
     "built_in": false,
@@ -1247,16 +1257,17 @@
   "xh_swiss_grid": {
     "built_in": false,
     "created_at": "2026-09-13T19:12:39+00:00",
-    "description": "Swiss International Style，极左对齐+Helvetica 无衬线+超大字距+钴蓝 #0047AB 点缀。H1 35px 左靠紧压-0.03em 字距、H2 小号 uppercase 3px 字距+细底线、H3 钴蓝、blockquote 纯左竖线无背景。骨架硬朗，适合设计/技术/信息类深度文。",
-    "display_name": "瑞士国际主义",
+    "description": "国际主义极简黑白横线 + 信号橙方块锚点，高对比度无冗余装饰，适合架构协议对比与硬核工程论断。",
+    "display_name": "瑞士网格 · 极简黑白",
     "preview_cover": null,
     "source": "xiaohu-wechat-format",
     "source_url": "https://github.com/xiaohuailabs/xiaohu-wechat-format",
     "tags": [
-      "xiaohu",
-      "imported"
+      "极简黑白",
+      "瑞士网格",
+      "架构"
     ],
-    "updated_at": "2026-09-13T19:12:39+00:00"
+    "updated_at": "2026-11-18T05:10:00+08:00"
   },
   "xh_terminal_matrix": {
     "built_in": false,
@@ -1387,18 +1398,16 @@
   "blue_gold_editorial": {
     "built_in": false,
     "created_at": "2026-09-27T08:49:31+00:00",
-    "description": "v1.0。深蓝卷首、蓝青章节、金色强调；正文16px，支持对照、步骤、指标、代码窗口、洞察、警示、大字引用、总结与署名。禁用紫色、紫粉和薰衣草色。",
+    "description": "【Slot 1 大厂前沿主力】深海蓝标题 + 赤金竖标 + 水平细线表 + 深色代码窗，适合 Google / OpenAI / Claude 更新深拆。",
     "display_name": "蓝金科技专题",
     "preview_cover": null,
     "source": "user",
     "source_url": null,
     "tags": [
-      "科技专题",
+      "大厂更新",
       "蓝金",
-      "长文",
-      "组件",
-      "v1.0"
+      "科技专题"
     ],
-    "updated_at": "2026-09-27T08:49:31+00:00"
+    "updated_at": "2026-11-18T05:10:00+08:00"
   }
 }
