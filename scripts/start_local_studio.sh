@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SOURCE_PATH="${BASH_SOURCE[0]}"
+while [[ -L "${SOURCE_PATH}" ]]; do
+  SOURCE_DIR="$(cd -P "$(dirname "${SOURCE_PATH}")" && pwd)"
+  SOURCE_PATH="$(readlink "${SOURCE_PATH}")"
+  [[ "${SOURCE_PATH}" != /* ]] && SOURCE_PATH="${SOURCE_DIR}/${SOURCE_PATH}"
+done
+ROOT_DIR="$(cd -P "$(dirname "${SOURCE_PATH}")/.." && pwd)"
 STUDIO_ENV_FILE="${QIAO_STUDIO_ENV_FILE:-${XDG_CONFIG_HOME:-${HOME}/.config}/qiao-wechat/studio.env}"
 if [[ -f "${STUDIO_ENV_FILE}" ]]; then
   set -a
