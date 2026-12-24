@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>把灵感变成一篇好读的文章</title>
+<style>
+body { margin:0; background:#f3f4f6; }
+.phone-stage { padding:24px 0; }
+.preview-shell { max-width:430px; margin:0 auto; background:#fff; min-height:100vh; box-shadow:0 12px 40px rgba(0,0,0,.12); }
+.wechat-body { padding:20px 16px 28px; }
+@media (max-width: 520px) {
+  .phone-stage { padding:0; }
+  .preview-shell { max-width:none; box-shadow:none; }
+  .wechat-body { padding:18px 14px 24px; }
+}
+/* 深色模拟：近似读者在微信深色模式下看到的效果。反相 + 色相旋转近似微信的暗色映射，
+   图片/图表再反相回来保持原色。这是预览模拟，不代表微信的精确渲染。 */
+.preview-shell.dark-sim { background:#111; filter: invert(0.92) hue-rotate(180deg); }
+.preview-shell.dark-sim img,
+.preview-shell.dark-sim svg,
+.preview-shell.dark-sim video { filter: invert(1) hue-rotate(180deg); }
+.dark-toggle {
+  position: fixed; top: 12px; right: 12px; z-index: 10;
+  display: flex; gap: 0; border-radius: 8px; overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,.18); font-size: 12px;
+}
+.dark-toggle button {
+  border: 0; padding: 6px 10px; cursor: pointer; background: #fff; color: #333; font-weight: 400;
+}
+.dark-toggle button.active { background: #2563eb; color: #fff; }
+</style>
+</head>
+<body>
+<div class="dark-toggle" id="dark-toggle" title="模拟读者微信深色模式（近似效果）">
+  <button data-mode="auto" class="active">自动</button>
+  <button data-mode="light">浅色</button>
+  <button data-mode="dark">深色(模拟)</button>
+</div>
+<div class="phone-stage"><main class="preview-shell"><article class="wechat-body"><section class="theme-blue_gold_editorial" id="wemd" style='font-family:-apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans", "Helvetica Neue", sans-serif;background:transparent;color:#1E293B;font-size:15.5px;line-height:1.88;letter-spacing:0.3px;word-wrap:break-word;overflow-wrap:break-word;'><h1 data-heading="h1" id="把灵感变成一篇好读的文章" style="display:block;font-size:22px;font-weight:700;color:#0F2942;line-height:1.4;margin:0 0 20px;padding:0 0 12px;border-bottom:1px solid #DBE4EE;"><span class="prefix" style="display:none;"></span><span class="content">把灵感变成一篇好读的文章</span><span class="suffix" style="display:none;"></span></h1>
+<p style="margin:0 0 18px;padding:0;text-align:left;">写作完成后，版式不该成为下一道门槛。让段落、重点和数据在小屏上也能清楚呈现。</p>
+<section class="callout callout-tip" data-callout="tip" style="border-left:3px solid #C8922A;background:#F8FAFC;padding:9px 10px 9px 13px;border-radius:0 6px 6px 0;margin:20px 0;">
+<p class="callout-title" data-callout-title="1" style="font-size:15px;color:#0F2942;line-height:1.65;margin:0 0 6px;padding:0;text-align:left;font-weight:700;">排版的目标</p>
+<p style="margin:0 0 18px;padding:0;text-align:left;">好看只是第一步；真正重要的是，让读者快速找到信息。</p>
+</section>
+<h2 data-heading="h2" id="01-梳理内容节奏" style="display:block;font-size:20px;font-weight:700;color:#0F2942;line-height:1.46;margin:38px 0 16px;padding:0 0 10px;border-bottom:1px solid #DBE4EE;"><span class="prefix" style='display:none;background:#0F2942;color:#FDE68A;font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace;font-size:12px;line-height:1.45;padding:2px 7px;border-radius:4px;margin-right:9px;vertical-align:2px;letter-spacing:0.5px;'></span><span class="content">01. 梳理内容节奏</span><span class="suffix" style="display:none;"></span></h2>
+<ul style="margin:14px 0 20px;padding-left:1.25em;">
+<li style="margin:8px 0;line-height:1.85;">用清晰的标题组织章节。</li>
+<li style="margin:8px 0;line-height:1.85;">把 <strong style="font-weight:700;color:#9A3412;">关键观点</strong> 留在段首。</li>
+<li style="margin:8px 0;line-height:1.85;">用短句和留白，减少阅读负担。</li>
+</ul>
+<h2 data-heading="h2" id="02-用数据说明进度" style="display:block;font-size:20px;font-weight:700;color:#0F2942;line-height:1.46;margin:38px 0 16px;padding:0 0 10px;border-bottom:1px solid #DBE4EE;"><span class="prefix" style='display:none;background:#0F2942;color:#FDE68A;font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace;font-size:12px;line-height:1.45;padding:2px 7px;border-radius:4px;margin-right:9px;vertical-align:2px;letter-spacing:0.5px;'></span><span class="content">02. 用数据说明进度</span><span class="suffix" style="display:none;"></span></h2>
+<table style="width:100%;border-collapse:collapse;margin:20px 0;font-size:13.5px;">
+<thead>
+<tr>
+<th style="background:#F8FAFC;padding:9px 8px;border-top:2px solid #0F2942;border-bottom:1.5px solid #DBE4EE;text-align:left;font-weight:700;color:#0F2942;">环节</th>
+<th style="background:#F8FAFC;padding:9px 8px;border-top:2px solid #0F2942;border-bottom:1.5px solid #DBE4EE;text-align:left;font-weight:700;color:#0F2942;">状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:9px 8px;border-bottom:1px solid #DBE4EE;vertical-align:top;">原稿</td>
+<td style="padding:9px 8px;border-bottom:1px solid #DBE4EE;vertical-align:top;">已完成</td>
+</tr>
+<tr>
+<td style="padding:9px 8px;border-bottom:1px solid #DBE4EE;vertical-align:top;">样式检查</td>
+<td style="padding:9px 8px;border-bottom:1px solid #DBE4EE;vertical-align:top;">待确认</td>
+</tr>
+<tr>
+<td style="padding:9px 8px;border-bottom:1px solid #DBE4EE;vertical-align:top;">微信草稿</td>
+<td style="padding:9px 8px;border-bottom:1px solid #DBE4EE;vertical-align:top;">尚未提交</td>
+</tr>
+</tbody>
+</table>
+<p style="margin:0 0 18px;padding:0;text-align:left;">稿件交给排版工具之前保持原意，发布之前由作者完成最终核对。</p></section></article></main></div>
+<script>
+(function () {
+  var shell = document.querySelector('.preview-shell');
+  var buttons = document.querySelectorAll('#dark-toggle button');
+  var saved = null;
+  try { saved = localStorage.getItem('wemd-preview-dark'); } catch (e) {}
+  function apply(mode) {
+    var dark;
+    if (mode === 'dark') dark = true;
+    else if (mode === 'light') dark = false;
+    else dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    shell.classList.toggle('dark-sim', dark);
+    buttons.forEach(function (b) { b.classList.toggle('active', b.dataset.mode === mode); });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      apply(b.dataset.mode);
+      try { localStorage.setItem('wemd-preview-dark', b.dataset.mode); } catch (e) {}
+    });
+  });
+  apply(saved || 'auto');
+})();
+</script>
+</body>
+</html>
